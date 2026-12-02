@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espacio Riviera del Lago</title>
+<meta name="description" content="Visita Espacio Riviera del Lago: sitios de picnic, mirador al lago, fotos, contacto y ubicación.">
+<meta name="theme-color" content="#1f5f4a">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --verde:#25d366;
+    --verde-osc:#128c4a;
+    --azul:#1d4e6e;
+    --primario:#1f5f4a;
+    --fondo:#f4f7f5;
+    --texto:#1c2a26;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--fondo);
+    color:var(--texto);
+    line-height:1.4;
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  header{
+    background:linear-gradient(135deg,#1f5f4a,#1d4e6e);
+    color:#fff;
+    text-align:center;
+    padding:14px 12px;
+  }
+  header h1{font-size:1.4rem;line-height:1.2;font-weight:800}
+
+  main{
+    flex:1;
+    width:100%;
+    max-width:520px;
+    margin:0 auto;
+    padding:12px 12px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  /* Tarjeta de presentación */
+  .intro{
+    background:#fff;
+    border-radius:12px;
+    padding:12px 14px;
+    text-align:center;
+    box-shadow:0 2px 6px rgba(0,0,0,.07);
+    border:1px solid #e2eae6;
+  }
+  .intro h2{
+    font-size:1.08rem;
+    color:var(--primario);
+    margin-bottom:4px;
+    font-weight:800;
+  }
+  .intro p{
+    font-size:.93rem;
+    color:#384944;
+  }
+
+  /* Galería: las 6 fotos a la vista */
+  .galeria-wrap{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+  }
+  .galeria{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:6px;
+  }
+  .galeria-item{
+    border:0;padding:0;background:#dfe7e3;
+    border-radius:10px;overflow:hidden;cursor:pointer;
+    aspect-ratio:1/1;display:block;width:100%;
+    position:relative;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+  }
+  .galeria-item img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    pointer-events:none;
+  }
+  .ayuda-fotos{
+    text-align:center;
+    font-size:.8rem;
+    color:#586c66;
+  }
+
+  /* Botones */
+  .botones{display:grid;gap:9px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    padding:13px 14px;border-radius:12px;
+    font-size:1rem;font-weight:700;text-decoration:none;
+    -webkit-tap-highlight-color:transparent;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+  }
+  .btn svg{width:22px;height:22px;flex:none;fill:currentColor}
+  .btn-agenda{background:linear-gradient(135deg,#1f5f4a,#1d4e6e);color:#fff;font-size:1.08rem;padding:14px}
+  .btn-agenda:active{opacity:.9}
+  .btn-wsp{background:var(--verde);color:#fff;font-size:1.08rem;padding:14px}
+  .btn-wsp:active{background:var(--verde-osc)}
+  .btn-tel{background:#fff;color:var(--azul);border:2px solid var(--azul)}
+  .btn-tel:active{background:#e8f0f5}
+
+  /* Mapa */
+  .ubicacion{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-top:2px;
+  }
+  .ubicacion h2{font-size:1.02rem;color:var(--azul);font-weight:800}
+  .mapa{
+    width:100%;
+    height:240px;
+    border-radius:12px;
+    overflow:hidden;
+    background:#dfe7e3;
+    line-height:0;
+    box-shadow:0 2px 6px rgba(0,0,0,.1);
+  }
+  .mapa iframe{
+    width:100%;
+    height:240px;
+    border:0;
+    display:block;
+  }
+
+  /* Visor de fotos */
+  .visor{
+    position:fixed;inset:0;background:rgba(0,0,0,.95);
+    display:none;align-items:center;justify-content:center;
+    z-index:9999;touch-action:pan-y;
+    padding:16px;
+  }
+  .visor.abierto{display:flex}
+  .visor img{
+    max-width:100%;max-height:85vh;object-fit:contain;
+    user-select:none;-webkit-user-select:none;
+    border-radius:6px;
+  }
+  .visor button{
+    position:absolute;border:0;background:rgba(255,255,255,.22);
+    color:#fff;width:48px;height:48px;border-radius:50%;
+    font-size:1.6rem;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    -webkit-tap-highlight-color:transparent;
+    z-index:10000;
+  }
+  .visor .cerrar{top:14px;right:14px}
+  .visor .ant{left:10px;top:50%;transform:translateY(-50%)}
+  .visor .sig{right:10px;top:50%;transform:translateY(-50%)}
+  .visor .contador{
+    position:absolute;bottom:18px;left:0;right:0;text-align:center;
+    color:#fff;font-size:.95rem;font-weight:600;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Espacio Riviera del Lago</h1>
+</header>
+
+<main>
+
+  <section class="intro">
+    <h2>Visita Espacio Riviera</h2>
+    <p>Disfruta de sitios de picnic, mirador al lago y espacios rodeados de naturaleza.</p>
+  </section>
+
+  <div class="galeria-wrap">
+    <div class="galeria" id="galeria">
+      <div class="galeria-item" role="button" tabindex="0" data-index="0" aria-label="Ampliar foto 1"><img src="foto1.png" alt="Campo con vista al lago y las montañas"></div>
+      <div class="galeria-item" role="button" tabindex="0" data-index="1" aria-label="Ampliar foto 2"><img src="foto2.png" alt="Mesas de picnic con quitasoles entre los árboles"></div>
+      <div class="galeria-item" role="button" tabindex="0" data-index="2" aria-label="Ampliar foto 3"><img src="foto3.png" alt="Montañas nevadas y el lago"></div>
+      <div class="galeria-item" role="button" tabindex="0" data-index="3" aria-label="Ampliar foto 4"><img src="foto4.png" alt="Volcán nevado con banderines en el terreno"></div>
+      <div class="galeria-item" role="button" tabindex="0" data-index="4" aria-label="Ampliar foto 5"><img src="foto5.png" alt="Quincho de madera entre los árboles"></div>
+      <div class="galeria-item" role="button" tabindex="0" data-index="5" aria-label="Ampliar foto 6"><img src="foto6.png" alt="Terraza de madera con mesa y sillones"></div>
+    </div>
+    <p class="ayuda-fotos">Toca cualquier imagen para verla en pantalla completa</p>
+  </div>
+
+  <div class="botones">
+    <a class="btn btn-agenda" href="https://wa.me/56979432586?text=Hola%2C%20quisiera%20agendar%20una%20visita%20a%20Espacio%20Riviera%20del%20Lago" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+      Agenda aquí
+    </a>
+    <a class="btn btn-wsp" href="https://wa.me/56979432586?text=Hola%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Espacio%20Riviera%20del%20Lago" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 21.9c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 0 1 2.1 12C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.5-4.4 9.9-9.9 9.9zm5.4-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+      Escribir por WhatsApp
+    </a>
+    <a class="btn btn-tel" href="tel:+56979432586">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+      Llamar ahora: +56 9 7943 2586
+    </a>
+  </div>
+
+  <div class="ubicacion">
+    <h2>Esta es nuestra dirección</h2>
+    <div class="mapa">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d715.7084412580025!2d-72.56922132259531!3d-41.43121089369326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9619cf002df496e5%3A0xce45017cf1e93d5c!2sEspacio%20Riviera%20del%20Lago!5e1!3m2!1ses-419!2scl!4v1796171515182!5m2!1ses-419!2scl" title="Mapa de Espacio Riviera del Lago" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+
+</main>
+
+<!-- Visor de fotos a pantalla completa -->
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Visor de fotos">
+  <button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">&times;</button>
+  <button type="button" class="ant" id="ant" aria-label="Foto anterior">&#8249;</button>
+  <img id="visor-img" src="" alt="">
+  <button type="button" class="sig" id="sig" aria-label="Foto siguiente">&#8250;</button>
+  <div class="contador" id="contador"></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var galeria = document.getElementById('galeria');
+  var imgs = Array.prototype.slice.call(galeria.querySelectorAll('img'));
+  var visor = document.getElementById('visor');
+  var vImg = document.getElementById('visor-img');
+  var contador = document.getElementById('contador');
+  var actual = 0;
+
+  function mostrar(i){
+    actual = (i + imgs.length) % imgs.length;
+    vImg.src = imgs[actual].getAttribute('src');
+    vImg.alt = imgs[actual].getAttribute('alt') || '';
+    contador.textContent = (actual + 1) + ' / ' + imgs.length;
+  }
+
+  function abrir(i){
+    mostrar(i);
+    visor.classList.add('abierto');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function cerrar(){
+    visor.classList.remove('abierto');
+    document.body.style.overflow = '';
+  }
+
+  galeria.addEventListener('click', function(e){
+    var item = e.target.closest('.galeria-item');
+    if(!item) return;
+    e.preventDefault();
+    var idx = parseInt(item.getAttribute('data-index'), 10);
+    if(!isNaN(idx)) abrir(idx);
+  });
+
+  document.getElementById('cerrar').addEventListener('click', function(e){
+    e.stopPropagation();
+    cerrar();
+  });
+
+  document.getElementById('ant').addEventListener('click', function(e){
+    e.stopPropagation();
+    mostrar(actual - 1);
+  });
+
+  document.getElementById('sig').addEventListener('click', function(e){
+    e.stopPropagation();
+    mostrar(actual + 1);
+  });
+
+  visor.addEventListener('click', function(e){
+    if(e.target === visor) cerrar();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(!visor.classList.contains('abierto')) return;
+    if(e.key === 'Escape') cerrar();
+    if(e.key === 'ArrowLeft') mostrar(actual - 1);
+    if(e.key === 'ArrowRight') mostrar(actual + 1);
+  });
+
+  var x0 = null;
+  visor.addEventListener('touchstart', function(e){
+    if(e.touches.length === 1) x0 = e.touches[0].clientX;
+  }, {passive:true});
+
+  visor.addEventListener('touchend', function(e){
+    if(x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if(Math.abs(dx) > 45) mostrar(actual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, {passive:true});
+});
+</script>
+</body>
+</html>
